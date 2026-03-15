@@ -1,4 +1,4 @@
-# 🎓 FIQT Rank
+# FIQT Rank
 
 > **Plataforma de evaluación y recomendación docente para la FIQT - UNI.**
 
@@ -9,7 +9,7 @@ La plataforma es una aplicación web de tipo **Directorio Participativo** diseñ
 
 ---
 
-## 🚀 Componentes Principales de la Página
+## Componentes Principales de la Página
 
 ### 1. Home (Buscador Central)
 - **Interfaz:** Un diseño limpio y moderno en **Dark Mode**, centrado en una barra de búsqueda prominente.
@@ -38,7 +38,7 @@ La plataforma es una aplicación web de tipo **Directorio Participativo** diseñ
 
 ---
 
-## 🗺️ User Journey (Flujo del Usuario)
+## User Journey (Flujo del Usuario)
 
 1. **Búsqueda:** El alumno ingresa a la página de inicio y realiza la búsqueda de un docente o curso específico.
 2. **Visualización Pública:** Puede ver de manera superficial los perfiles (nombre y cursos).
@@ -48,13 +48,75 @@ La plataforma es una aplicación web de tipo **Directorio Participativo** diseñ
 
 ---
 
-## 🛠️ Tecnologías Sugeridas (Stack Teórico)
+## Stack Tecnológico
 
-- **Frontend:** React / Next.js, Tailwind CSS (para el Dark Mode y diseño UI/UX).
-- **Backend:** Node.js / Next.js API Routes, Supabase o Firebase.
-- **Base de Datos:** PostgreSQL.
-- **Autenticación:** NextAuth.js o Supabase Auth (Google OAuth).
+La plataforma será construida bajo una arquitectura moderna sin servidor (Serverless), asegurando un rendimiento veloz y fácil mantenimiento.
+
+### Frontend
+- **Framework:** [Next.js (App Router)](https://nextjs.org/) - Para renderizado rápido (SSR/SSG) y optimización SEO.
+- **Librería UI:** [React](https://react.dev/) - Construcción de componentes interactivos y reutilizables.
+- **Estilos:** [Tailwind CSS](https://tailwindcss.com/) - Desarrollo rápido de interfaces en modo oscuro (Dark Mode).
+- **Animaciones:** [Framer Motion](https://www.framer.com/motion/) (Recomendado para micro-interacciones).
+- **Iconos:** [Lucide React](https://lucide.dev/) o Heroicons.
+
+### Backend & Base de Datos (BaaS)
+- **Infraestructura:** [Supabase](https://supabase.com/) - Alternativa Open Source a Firebase, que nos brinda un Backend as a Service completo.
+- **Base de Datos:** PostgreSQL (Alojada en Supabase). Manejo eficiente de relaciones complejas (Docentes -> Cursos -> Reseñas -> Usuarios).
+- **Autenticación:** Supabase Auth (Integración directa con Google OAuth `@uni.pe`).
+- **Storage:** Supabase Storage (Para almacenar avatares o materiales si se requiere a futuro).
+
+### Despliegue (Deployment)
+- **Hosting:** [Vercel](https://vercel.com/) - Excelente integración nativa con Next.js y despliegues automáticos desde GitHub.
 
 ---
 
-> Hecho con ❤️ para la comunidad de la FIQT - UNI.
+## Arquitectura del Proyecto (Patrón Modular)
+
+Para mantener el código escalable conforme se añaden más facultades, utilizaremos una estructura basada en "Features" (características) dentro del App Router de Next.js:
+
+```text
+fiqt-rank/
+ ├── src/
+ │   ├── app/                        # Configuración de Rutas (Next.js App Router)
+ │   │   ├── (auth)/                 # Rutas relacionadas al Login
+ │   │   │   └── login/
+ │   │   │       └── page.tsx        # Vista de Iniciar Sesión
+ │   │   ├── docentes/               # Rutas de visualización de profesores
+ │   │   │   └── [id]/               # Ruta dinámica por profesor
+ │   │   │       └── page.tsx        # Perfil detallado del profesor
+ │   │   ├── admin/                  # Panel de moderación
+ │   │   │   └── page.tsx            # Vista de administración
+ │   │   ├── layout.tsx              # Layout principal (Navbar + Footer)
+ │   │   └── page.tsx                # Home Central (Buscador general)
+ │   ├── components/                 # Componentes genéricos de UI
+ │   │   ├── ui/                     # Componentes base (Botones, Inputs - ej. shadcn/ui)
+ │   │   │   ├── button.tsx
+ │   │   │   └── input.tsx
+ │   │   ├── docentes/               # Props y vistas para Profesores
+ │   │   │   ├── TeacherCard.tsx     # Tarjeta resumen en el buscador
+ │   │   │   └── MetricsChart.tsx    # Velocímetro o gráfico de notas
+ │   │   ├── reviews/                # Componentes de las valoraciones
+ │   │   │   ├── ReviewForm.tsx      # Formulario para calificar
+ │   │   │   └── ReviewFeed.tsx      # Lista cronológica de reseñas
+ │   │   └── layout/                 # Estructura repetitiva de la página
+ │   │       ├── Navbar.tsx
+ │   │       └── Footer.tsx
+ │   ├── lib/                        # Librerías y lógica de utilidad
+ │   │   ├── supabase.ts             # Cliente inicializado de Supabase
+ │   │   └── utils.ts                # Funciones helper (formateos, estilos)
+ │   ├── types/                      # Interfaces TypeScript
+ │   │   ├── database.types.ts       # Tipado auto-generado de Supabase
+ │   │   └── index.ts                # Tipos compartidos
+ │   ├── actions/                    # Server Actions (Mutaciones)
+ │   │   ├── add-review.ts           # Lógica para enviar comentario a DB
+ │   │   └── vote-review.ts          # Lógica para Upvote/Downvote
+ │   └── hooks/                      # Custom Hooks en cliente
+ │       ├── useUser.ts              # Hook para estado de autenticación
+ │       └── useDebounce.ts          # Hook para el buscador
+ ├── next.config.mjs                 # Configuración de Next.js
+ ├── middleware.ts                   # Middleware para proteger rutas (Admin/Auth)
+ ├── tailwind.config.ts              # Estilos globales y Dark Mode
+ └── package.json                    # Dependencias y scripts
+```
+
+> Hecho con dedicación para la comunidad de la FIQT - UNI.

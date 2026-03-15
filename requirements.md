@@ -4,7 +4,7 @@ Este documento detalla las especificaciones funcionales y no funcionales del pro
 
 ---
 
-## 🎯 1. Requerimientos Funcionales
+## 1. Requerimientos Funcionales
 
 ### A. Gestión de Profesores y Cursos
 - **Directorio de Docentes:** El sistema debe contar con un listado completo de los docentes de la FIQT, incluyendo fotografía/avatar, nombre completo y los cursos que tienen asignados.
@@ -35,7 +35,7 @@ El sistema debe permitir a los alumnos calificar al docente en los siguientes ru
 
 ---
 
-## ⚙️ 2. Requerimientos No Funcionales (Técnicos)
+## 2. Requerimientos No Funcionales (Técnicos)
 
 ### UI / UX (Interfaz y Experiencia de Usuario)
 - **Modo Oscuro (Dark Mode):** El diseño debe estar optimizado nativamente para _Dark Mode_, considerando que es la preferencia del usuario objetivo.
